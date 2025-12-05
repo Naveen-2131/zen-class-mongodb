@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen Class MongoDB Database - Interactive Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">🎓</div>
+                    <div>
+                        <h1 class="title">Zen Class MongoDB Database</h1>
+                        <p class="subtitle">Interactive Database Schema & Query Visualizer</p>
+                    </div>
+                </div>
+                <a href="https://www.zenclass.in" target="_blank" class="zen-link">
+                    Visit Zen Class →
+                </a>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab active" data-tab="overview">📊 Overview</button>
+            <button class="tab" data-tab="schema">🗄️ Schema</button>
+            <button class="tab" data-tab="queries">🔍 Queries</button>
+            <button class="tab" data-tab="data">📋 Sample Data</button>
+        </nav>
+
+        <!-- Overview Tab -->
+        <section id="overview" class="tab-content active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3>5</h3>
+                        <p>Students</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👨‍🏫</div>
+                    <div class="stat-info">
+                        <h3>4</h3>
+                        <p>Mentors</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-info">
+                        <h3>7</h3>
+                        <p>Topics</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-info">
+                        <h3>5</h3>
+                        <p>Tasks</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏢</div>
+                    <div class="stat-info">
+                        <h3>6</h3>
+                        <p>Company Drives</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💻</div>
+                    <div class="stat-info">
+                        <h3>511</h3>
+                        <p>Codekata Problems</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2>📖 Database Collections</h2>
+                <div class="collections-grid">
+                    <div class="collection-card">
+                        <h3>👥 Users</h3>
+                        <p>Student profiles with batch, mentor assignments, and status tracking</p>
+                    </div>
+                    <div class="collection-card">
+                        <h3>👨‍🏫 Mentors</h3>
+                        <p>Mentor information with expertise areas and mentee counts</p>
+                    </div>
+                    <div class="collection-card">
+                        <h3>📚 Topics</h3>
+                        <p>Topics taught with dates, duration, and mentor assignments</p>
+                    </div>
+                    <div class="collection-card">
+                        <h3>📝 Tasks</h3>
+                        <p>Assignments with submission tracking and scoring</p>
+                    </div>
+                    <div class="collection-card">
+                        <h3>✅ Attendance</h3>
+                        <p>Daily attendance records for each topic session</p>
+                    </div>
+                    <div class="collection-card">
+                        <h3>💻 Codekata</h3>
+                        <p>Coding practice statistics with difficulty breakdown</p>
+                    </div>
+                    <div class="collection-card">
+                        <h3>🏢 Company Drives</h3>
+                        <p>Placement drives with student participation tracking</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Schema Tab -->
+        <section id="schema" class="tab-content">
+            <h2>🗄️ Database Schema</h2>
+            <div class="schema-container" id="schemaContainer"></div>
+        </section>
+
+        <!-- Queries Tab -->
+        <section id="queries" class="tab-content">
+            <h2>🔍 MongoDB Queries</h2>
+            <div class="queries-container">
+                <div class="query-card" data-query="1">
+                    <div class="query-header">
+                        <h3>Query 1: Topics & Tasks in October</h3>
+                        <button class="run-btn" onclick="runQuery(1)">Run Query</button>
+                    </div>
+                    <p class="query-description">Find all topics and tasks taught in October 2020</p>
+                    <div class="query-result" id="result-1"></div>
+                </div>
+
+                <div class="query-card" data-query="2">
+                    <div class="query-header">
+                        <h3>Query 2: Company Drives (15-31 Oct)</h3>
+                        <button class="run-btn" onclick="runQuery(2)">Run Query</button>
+                    </div>
+                    <p class="query-description">Find company drives between 15-Oct-2020 and 31-Oct-2020</p>
+                    <div class="query-result" id="result-2"></div>
+                </div>
+
+                <div class="query-card" data-query="3">
+                    <div class="query-header">
+                        <h3>Query 3: Placement Participation</h3>
+                        <button class="run-btn" onclick="runQuery(3)">Run Query</button>
+                    </div>
+                    <p class="query-description">Find all company drives and students who appeared</p>
+                    <div class="query-result" id="result-3"></div>
+                </div>
+
+                <div class="query-card" data-query="4">
+                    <div class="query-header">
+                        <h3>Query 4: Codekata Statistics</h3>
+                        <button class="run-btn" onclick="runQuery(4)">Run Query</button>
+                    </div>
+                    <p class="query-description">Find number of problems solved by users in Codekata</p>
+                    <div class="query-result" id="result-4"></div>
+                </div>
+
+                <div class="query-card" data-query="5">
+                    <div class="query-header">
+                        <h3>Query 5: Top Mentors</h3>
+                        <button class="run-btn" onclick="runQuery(5)">Run Query</button>
+                    </div>
+                    <p class="query-description">Find mentors with more than 15 mentees</p>
+                    <div class="query-result" id="result-5"></div>
+                </div>
+
+                <div class="query-card" data-query="6">
+                    <div class="query-header">
+                        <h3>Query 6: Absent & Not Submitted</h3>
+                        <button class="run-btn" onclick="runQuery(6)">Run Query</button>
+                    </div>
+                    <p class="query-description">Find users absent AND task not submitted (15-31 Oct 2020)</p>
+                    <div class="query-result" id="result-6"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sample Data Tab -->
+        <section id="data" class="tab-content">
+            <h2>📋 Sample Data</h2>
+            <div class="data-selector">
+                <label for="collectionSelect">Select Collection:</label>
+                <select id="collectionSelect" onchange="loadCollectionData()">
+                    <option value="users">Users</option>
+                    <option value="mentors">Mentors</option>
+                    <option value="topics">Topics</option>
+                    <option value="tasks">Tasks</option>
+                    <option value="attendance">Attendance</option>
+                    <option value="codekata">Codekata</option>
+                    <option value="company_drives">Company Drives</option>
+                </select>
+            </div>
+            <div class="data-container" id="dataContainer"></div>
+        </section>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
